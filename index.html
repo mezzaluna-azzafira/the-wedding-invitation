@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rexand & Rebecca — 08.12.2027 | Editorial Wedding Invitation</title>
+
+    <!-- Editorial Serif & Calligraphic Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-outer: #1A1F1C;
+            --paper-cream: #F6F1E7;
+            --paper-warm: #EDE4D3;
+            --forest-dark: #1E2822;
+            --burgundy-deep: #381D24;
+            --olive-sage: #6E775F;
+            --gold-wax: #B39258;
+            --gold-light: #DFC798;
+            --ink-dark: #232622;
+            --ink-muted: #5C6159;
+
+            --font-script: 'Pinyon Script', cursive;
+            --font-serif: 'Cormorant Garamond', serif;
+            --font-sans: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-outer);
+            background-image:
+                radial-gradient(circle at 20% 20%, rgba(110, 119, 95, 0.25) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(56, 29, 36, 0.35) 0%, transparent 50%);
+            color: var(--ink-dark);
+            font-family: var(--font-serif);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Mobile-First Editorial Canvas (Seperti Taplink / Editorial Lookbook) */
+        .editorial-canvas {
+            width: 100%;
+            max-width: 440px;
+            background-color: var(--paper-cream);
+            background-image: radial-gradient(rgba(179, 146, 88, 0.14) 0.7px, transparent 0.7px);
+            background-size: 18px 18px;
+            position: relative;
+            box-shadow: 0 0 80px rgba(0, 0, 0, 0.75);
+            overflow: hidden;
+        }
+
+        /* ==================== 1. INTERACTIVE WAX-SEAL ENVELOPE OVERLAY ==================== */
+        #envelope-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background: #141815;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        #envelope-screen.opened {
+            opacity: 0;
+            transform: translateY(-100%);
+            pointer-events: none;
+        }
+
+        .envelope-wrapper {
+            width: 92%;
+            max-width: 400px;
+            background: linear-gradient(160deg, #7B846B 0%, #5F6851 100%);
+            border-radius: 20px;
+            padding: 28px 22px 34px;
+            position: relative;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+            text-align: center;
+            color: #F6F1E7;
+            overflow: hidden;
+        }
+
+        /* Envelope Flap Lines */
+        .envelope-flap-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 145px;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.16) 0%, rgba(255, 255, 255, 0.06) 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            pointer-events: none;
+        }
+
+        .envelope-inner-card {
+            background: var(--paper-cream);
+            color: var(--ink-dark);
+            border-radius: 14px;
+            padding: 26px 18px 22px;
+            margin-top: 40px;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(179, 146, 88, 0.45);
+        }
+
+        .wax-seal-btn {
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #D4B475 0%, #9E7B3E 65%, #735624 100%);
+            border: 3px solid rgba(255, 244, 219, 0.45);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4), inset 0 2px 6px rgba(255, 255, 255, 0.45);
+            color: #FFF8E7;
+            font-family: var(--font-script);
+            font-size: 1.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: -54px auto 12px;
+            cursor: pointer;
+            position: relative;
+            z-index: 5;
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .wax-seal-btn:hover {
+            transform: scale(1.08) rotate(-4deg);
+            box-shadow: 0 12px 28px rgba(179, 146, 88, 0.6);
+        }
+
+        .tap-hint {
+            font-family: var(--font-script);
+            font-size: 1.55rem;
+            color: #F6F1E7;
+            margin-top: 16px;
+            opacity: 0.92;
+        }
+
+        /* ==================== TORN PAPER & SCALLOPED DIVIDERS ==================== */
+        .torn-top-cream {
+            position: relative;
+            background: var(--paper-cream);
+            margin-top: -28px;
+            padding-top: 38px;
+            clip-path: polygon(0% 18px, 4% 8px, 9% 20px, 15% 6px, 22% 19px, 28% 9px, 35% 21px,
+                    42% 7px, 49% 18px, 56% 5px, 63% 19px, 70% 8px, 77% 20px,
+                    84% 7px, 91% 18px, 96% 9px, 100% 17px, 100% 100%, 0% 100%);
+            z-index: 4;
+        }
+
+        .torn-bottom-cream {
+            position: relative;
+            background: var(--paper-cream);
+            padding-bottom: 36px;
+            margin-bottom: -26px;
+            clip-path: polygon(0% 0%, 100% 0%, 100% calc(100% - 16px), 95% calc(100% - 6px), 89% calc(100% - 19px),
+                    82% calc(100% - 8px), 75% calc(100% - 20px), 68% calc(100% - 7px), 61% calc(100% - 18px),
+                    54% calc(100% - 6px), 47% calc(100% - 19px), 40% calc(100% - 8px), 33% calc(100% - 20px),
+                    26% calc(100% - 7px), 19% calc(100% - 18px), 12% calc(100% - 6px), 5% calc(100% - 17px), 0% calc(100% - 8px));
+            z-index: 4;
+        }
+
+        /* Scalloped Vintage Frame (Seperti Foto 1 & 3) */
+        .scalloped-frame {
+            background: #FBF8F2;
+            border: 1.5px solid rgba(179, 146, 88, 0.55);
+            border-radius: 36px;
+            padding: 28px 20px;
+            margin: 0 18px;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(30, 40, 34, 0.08);
+            text-align: center;
+        }
+
+        .scalloped-frame::before {
+            content: "";
+            position: absolute;
+            inset: 6px;
+            border: 1px dashed rgba(179, 146, 88, 0.45);
+            border-radius: 30px;
+            pointer-events: none;
+        }
+
+        /* Corner Rose Decorations */
+        .rose-corner-tl {
+            position: absolute;
+            top: -18px;
+            left: -18px;
+            width: 115px;
+            pointer-events: none;
+            z-index: 6;
+            transform: rotate(-12deg);
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.12));
+        }
+
+        .rose-corner-br {
+            position: absolute;
+            bottom: -18px;
+            right: -18px;
+            width: 115px;
+            pointer-events: none;
+            z-index: 6;
+            transform: rotate(168deg);
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.12));
+        }
+
+        /* ==================== 2. DARK EDITORIAL HERO (SEPERTI FOTO 1 & 2) ==================== */
+        .hero-editorial {
+            position: relative;
+            height: 640px;
+            background-color: var(--forest-dark);
+            color: #F6F1E7;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 42px 24px 58px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-editorial-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url("images/sothisislove.png");
+            background-size: cover;
+            background-position: center 25%;
+            filter: brightness(0.56) contrast(1.06);
+            transform: scale(1.03);
+        }
+
+        .hero-editorial::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(20, 26, 22, 0.72) 0%, rgba(20, 26, 22, 0.15) 45%, rgba(20, 26, 22, 0.85) 100%);
+            pointer-events: none;
+        }
+
+        .hero-top-meta,
+        .hero-bottom-meta {
+            position: relative;
+            z-index: 3;
+        }
+
+        .editorial-kicker {
+            font-family: var(--font-sans);
+            font-size: 0.65rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .hero-names {
+            font-family: var(--font-serif);
+            font-size: 3.1rem;
+            font-weight: 400;
+            line-height: 0.98;
+            letter-spacing: 1px;
+            color: #FFFFFF;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .hero-names span {
+            font-family: var(--font-script);
+            font-size: 2.8rem;
+            color: var(--gold-light);
+            display: block;
+            margin: -4px 0;
+        }
+
+        .hero-date-big {
+            font-family: var(--font-serif);
+            font-size: 1.55rem;
+            letter-spacing: 5px;
+            color: #FFFFFF;
+            margin-top: 6px;
+        }
+
+        .play-story-trigger {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(6px);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .play-story-trigger:hover {
+            background: var(--gold-wax);
+            border-color: var(--gold-wax);
+            transform: scale(1.08);
+        }
+
+        /* ==================== 3. GREETING & MINI HEART CALENDAR (SEPERTI FOTO 1 & 4) ==================== */
+        .section-block {
+            padding: 36px 0;
+            position: relative;
+        }
+
+        .script-heading {
+            font-family: var(--font-script);
+            font-size: 2.85rem;
+            color: var(--ink-dark);
+            line-height: 1.1;
+            margin-bottom: 8px;
+        }
+
+        .serif-sub {
+            font-family: var(--font-serif);
+            font-size: 0.98rem;
+            color: var(--ink-muted);
+            line-height: 1.6;
+        }
+
+        .mini-calendar {
+            margin: 22px auto 12px;
+            max-width: 290px;
+            padding: 16px 12px;
+            border-top: 1px solid rgba(179, 146, 88, 0.35);
+            border-bottom: 1px solid rgba(179, 146, 88, 0.35);
+        }
+
+        .cal-month {
+            font-family: var(--font-sans);
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--ink-dark);
+            margin-bottom: 12px;
+        }
+
+        .cal-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px 2px;
+            font-family: var(--font-serif);
+            font-size: 0.92rem;
+            color: var(--ink-dark);
+        }
+
+        .cal-day-name {
+            font-family: var(--font-sans);
+            font-size: 0.6rem;
+            font-weight: 600;
+            color: var(--ink-muted);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .cal-date {
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .cal-date.wedding-heart {
+            color: #FFFFFF;
+            font-weight: 700;
+            z-index: 2;
+        }
+
+        .cal-date.wedding-heart::before {
+            content: "\f004";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            font-size: 1.65rem;
+            color: var(--burgundy-deep);
+            z-index: -1;
+            animation: heartbeat 1.8s infinite;
+        }
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.13);
+            }
+        }
+
+        /* ==================== 4. COUPLE PORTRAIT & POLAROID COLLAGE (SEPERTI FOTO 2 & 3) ==================== */
+        .couple-duet {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            padding: 0 20px;
+            margin-top: 18px;
+        }
+
+        .polaroid-card {
+            background: #FFFFFF;
+            padding: 9px 9px 22px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            text-align: center;
+            position: relative;
+            transition: transform 0.4s ease;
+        }
+
+        .polaroid-card.tilt-left {
+            transform: rotate(-2.5deg);
+        }
+
+        .polaroid-card.tilt-right {
+            transform: rotate(2.5deg);
+        }
+
+        .polaroid-card:hover {
+            transform: rotate(0deg) scale(1.03);
+            z-index: 5;
+        }
+
+        .polaroid-card img {
+            width: 100%;
+            height: 175px;
+            object-fit: cover;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .polaroid-caption {
+            font-family: var(--font-script);
+            font-size: 1.55rem;
+            color: var(--ink-dark);
+            line-height: 1.1;
+        }
+
+        .polaroid-sub {
+            font-family: var(--font-sans);
+            font-size: 0.6rem;
+            letter-spacing: 1px;
+            color: var(--ink-muted);
+            text-transform: uppercase;
+            margin-top: 3px;
+        }
+
+        /* Scrapbook Photo Collage */
+        .scrapbook-collage {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            padding: 10px 22px;
+        }
+
+        .scrap-photo {
+            background: #FFFFFF;
+            padding: 8px 8px 20px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.11);
+            cursor: pointer;
+            position: relative;
+            transition: 0.35s ease;
+        }
+
+        .scrap-photo:nth-child(odd) {
+            transform: rotate(-2deg);
+        }
+
+        .scrap-photo:nth-child(even) {
+            transform: rotate(2deg);
+        }
+
+        .scrap-photo:hover {
+            transform: rotate(0) scale(1.04);
+            z-index: 5;
+        }
+
+        .scrap-photo::before {
+            content: "";
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-3deg);
+            width: 54px;
+            height: 16px;
+            background: rgba(223, 199, 152, 0.65);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .scrap-photo img {
+            width: 100%;
+            height: 155px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* ==================== 5. VENUE DARK PHOTO & VERTICAL TIMELINE (SEPERTI FOTO 1 & 2) ==================== */
+        .venue-banner {
+            position: relative;
+            padding: 64px 24px;
+            color: #FFFFFF;
+            text-align: center;
+            background-color: var(--forest-dark);
+        }
+
+        .venue-banner-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url("images/hotel-mulia.webp");
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.45);
+        }
+
+        .venue-banner-content {
+            position: relative;
+            z-index: 3;
+        }
+
+        .btn-pill-white {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #FFFFFF;
+            color: var(--ink-dark);
+            padding: 11px 28px;
+            border-radius: 30px;
+            font-family: var(--font-sans);
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            margin-top: 16px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            transition: 0.3s;
+        }
+
+        .btn-pill-white:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+        }
+
+        /* Vertical Program Timeline (Seperti Foto 1 & 2) */
+        .program-timeline {
+            max-width: 330px;
+            margin: 22px auto 0;
+            position: relative;
+        }
+
+        .program-timeline::before {
+            content: "";
+            position: absolute;
+            left: 88px;
+            top: 8px;
+            bottom: 8px;
+            width: 1px;
+            background: rgba(35, 38, 34, 0.3);
+        }
+
+        .program-row {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 22px;
+            text-align: left;
+            position: relative;
+        }
+
+        .program-time {
+            width: 76px;
+            font-family: var(--font-script);
+            font-size: 1.65rem;
+            color: var(--ink-dark);
+            text-align: right;
+            padding-right: 14px;
+            line-height: 1;
+        }
+
+        .program-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--ink-dark);
+            margin-top: 6px;
+            margin-left: 8px;
+            margin-right: 16px;
+            flex-shrink: 0;
+        }
+
+        .program-info h4 {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--ink-dark);
+            line-height: 1.2;
+        }
+
+        .program-info p {
+            font-size: 0.85rem;
+            color: var(--ink-muted);
+            margin-top: 2px;
+        }
+
+        /* ==================== 6. BURGUNDY / FOREST DRESS CODE SWATCHES (SEPERTI FOTO 1, 2, 3) ==================== */
+        .dresscode-dark-section {
+            background-color: var(--burgundy-deep);
+            color: #F6F1E7;
+            padding: 54px 24px 62px;
+            text-align: center;
+            position: relative;
+        }
+
+        .palette-row {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 22px 0 18px;
+        }
+
+        .swatch {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.45);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.35);
+            transition: transform 0.3s;
+        }
+
+        .swatch:hover {
+            transform: scale(1.15);
+        }
+
+        /* ==================== 7. GIFT & RSVP & COUNTDOWN (SEPERTI FOTO 2 & 3) ==================== */
+        .gift-box-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(179, 146, 88, 0.4);
+            border-radius: 18px;
+            padding: 16px;
+            margin-top: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-align: left;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+        }
+
+        .btn-dark-pill {
+            background: var(--forest-dark);
+            color: #FFFFFF;
+            border: none;
+            padding: 12px 26px;
+            border-radius: 30px;
+            font-family: var(--font-sans);
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-dark-pill:hover {
+            background: var(--burgundy-deep);
+            transform: translateY(-2px);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid rgba(179, 146, 88, 0.45);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.85);
+            font-family: var(--font-serif);
+            font-size: 0.98rem;
+            color: var(--ink-dark);
+            margin-bottom: 10px;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--burgundy-deep);
+        }
+
+        /* Editorial Countdown Banner (Seperti Foto 2 Kanan Bawah) */
+        .countdown-editorial {
+            position: relative;
+            padding: 58px 20px 85px;
+            text-align: center;
+            color: #FFFFFF;
+            background-color: var(--forest-dark);
+        }
+
+        .countdown-editorial-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url("images/cover.png");
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.38);
+        }
+
+        .countdown-numbers {
+            position: relative;
+            z-index: 3;
+            font-family: var(--font-serif);
+            font-size: 2.35rem;
+            letter-spacing: 3px;
+            color: #FFFFFF;
+            margin: 10px 0 4px;
+        }
+
+        .countdown-labels {
+            position: relative;
+            z-index: 3;
+            display: flex;
+            justify-content: center;
+            gap: 26px;
+            font-family: var(--font-sans);
+            font-size: 0.6rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold-light);
+        }
+
+        /* Wishes List */
+        .wish-note {
+            background: #FFFFFF;
+            border-left: 3px solid var(--gold-wax);
+            padding: 12px 14px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            text-align: left;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+        }
+
+        /* Floating Music & Minimal Bottom Bar */
+        .music-vinyl-btn {
+            position: fixed;
+            bottom: 72px;
+            right: max(16px, calc(50% - 204px));
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--forest-dark);
+            border: 1.5px solid var(--gold-light);
+            color: var(--gold-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 950;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        .music-vinyl-btn.spin {
+            animation: spinVinyl 6s linear infinite;
+        }
+
+        @keyframes spinVinyl {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .floating-dock {
+            position: fixed;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 32px);
+            max-width: 400px;
+            background: rgba(26, 31, 28, 0.92);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(223, 199, 152, 0.35);
+            border-radius: 30px;
+            padding: 10px 18px;
+            display: flex;
+            justify-content: space-around;
+            z-index: 900;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .floating-dock a {
+            color: #F6F1E7;
+            font-size: 0.95rem;
+            opacity: 0.78;
+            transition: 0.25s;
+        }
+
+        .floating-dock a:hover {
+            opacity: 1;
+            color: var(--gold-light);
+            transform: translateY(-2px);
+        }
+
+        /* Lightbox & Toast */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(12, 15, 13, 0.94);
+            z-index: 100000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.3s;
+            padding: 20px;
+        }
+
+        .lightbox.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lightbox img {
+            max-width: 92%;
+            max-height: 82vh;
+            border: 6px solid #fff;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 78px;
+            left: 50%;
+            transform: translateX(-50%) translateY(15px);
+            background: var(--forest-dark);
+            color: var(--gold-light);
+            border: 1px solid var(--gold-wax);
+            padding: 9px 20px;
+            border-radius: 25px;
+            font-family: var(--font-sans);
+            font-size: 0.74rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.3s;
+            z-index: 9999;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 1. INTERACTIVE WAX-SEAL ENVELOPE OVERLAY (SEPERTI REFERENSI 3 & 4) -->
+    <div id="envelope-screen">
+        <div class="envelope-wrapper">
+            <div class="envelope-flap-top"></div>
+            <span class="editorial-kicker" style="position: relative; z-index: 3; margin-top: 6px;">The Wedding
+                Invitation</span>
+
+            <div class="envelope-inner-card">
+                <button type="button" class="wax-seal-btn" onclick="openEnvelope()" title="Tap Wax Seal to Open">
+                    R&amp;R
+                </button>
+                <span
+                    style="font-family: var(--font-sans); font-size: 0.62rem; letter-spacing: 3px; text-transform: uppercase; color: var(--olive-sage);">You
+                    Are Invited To</span>
+                <h1 style="font-family: var(--font-serif); font-size: 2.2rem; font-weight: 500; margin: 4px 0;">Rexand
+                    &amp; Rebecca</h1>
+                <p style="font-size: 0.85rem; color: var(--ink-muted); letter-spacing: 2px;">08 . 12 . 2027 • JAKARTA
+                </p>
+
+                <div style="margin-top: 14px; padding-top: 12px; border-top: 1px dashed rgba(179, 146, 88, 0.5);">
+                    <span style="font-size: 0.78rem; color: var(--ink-muted); font-style: italic;">Specially addressed
+                        to:</span>
+                    <div id="envelopeGuestName"
+                        style="font-family: var(--font-script); font-size: 2rem; color: var(--burgundy-deep); margin-top: 2px;">
+                        Honored Guest</div>
+                </div>
+            </div>
+
+            <div class="tap-hint" onclick="openEnvelope()" style="cursor: pointer;">
+                Tap the wax seal to open envelope
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN EDITORIAL SCRAPBOOK CANVAS -->
+    <main class="editorial-canvas">
+
+        <!-- 2. DARK EDITORIAL HERO (SEPERTI REFERENSI 1 & 2) -->
+        <section class="hero-editorial" id="home">
+            <div class="hero-editorial-bg"></div>
+            <img src="images/mawar-putih-atas.png" class="rose-corner-tl" alt="">
+
+            <div class="hero-top-meta">
+                <span class="editorial-kicker">Save The Date</span>
+                <h1 class="hero-names">
+                    Rexand
+                    <span>&amp;</span>
+                    Rebecca
+                </h1>
+                <div class="hero-date-big">08.12.2027</div>
+            </div>
+
+            <div class="hero-bottom-meta">
+                <a href="#story" class="play-story-trigger">
+                    <i class="fas fa-play" style="margin-left: 3px;"></i>
+                </a>
+                <span class="editorial-kicker" style="color: #FFFFFF; letter-spacing: 3px;">Explore Our Story</span>
+            </div>
+        </section>
+
+        <!-- 3. TORN PAPER GREETING & HEART CALENDAR (SEPERTI REFERENSI 1 & 4) -->
+        <section class="section-block torn-top-cream">
+            <div class="scalloped-frame">
+                <img src="images/mawar-putih-atas.png" class="rose-corner-tl" style="width: 95px;" alt="">
+                <h2 class="script-heading">Dear Honored Guests,</h2>
+                <p class="serif-sub">
+                    Together with our beloved families, we joyfully invite you to share in our happiness as we unite in
+                    marriage on our most special day.
+                </p>
+
+                <!-- Mini Calendar December 2027 with Heart on 8 -->
+                <div class="mini-calendar">
+                    <div class="cal-month">December 2027</div>
+                    <div class="cal-grid">
+                        <div class="cal-day-name">Mon</div>
+                        <div class="cal-day-name">Tue</div>
+                        <div class="cal-day-name">Wed</div>
+                        <div class="cal-day-name">Thu</div>
+                        <div class="cal-day-name">Fri</div>
+                        <div class="cal-day-name">Sat</div>
+                        <div class="cal-day-name">Sun</div>
+
+                        <div></div>
+                        <div></div>
+                        <div class="cal-date">1</div>
+                        <div class="cal-date">2</div>
+                        <div class="cal-date">3</div>
+                        <div class="cal-date">4</div>
+                        <div class="cal-date">5</div>
+                        <div class="cal-date">6</div>
+                        <div class="cal-date">7</div>
+                        <div class="cal-date wedding-heart">8</div>
+                        <div class="cal-date">9</div>
+                        <div class="cal-date">10</div>
+                        <div class="cal-date">11</div>
+                        <div class="cal-date">12</div>
+                        <div class="cal-date">13</div>
+                        <div class="cal-date">14</div>
+                        <div class="cal-date">15</div>
+                        <div class="cal-date">16</div>
+                        <div class="cal-date">17</div>
+                        <div class="cal-date">18</div>
+                        <div class="cal-date">19</div>
+                        <div class="cal-date">20</div>
+                        <div class="cal-date">21</div>
+                        <div class="cal-date">22</div>
+                        <div class="cal-date">23</div>
+                        <div class="cal-date">24</div>
+                        <div class="cal-date">25</div>
+                        <div class="cal-date">26</div>
+                        <div class="cal-date">27</div>
+                        <div class="cal-date">28</div>
+                        <div class="cal-date">29</div>
+                        <div class="cal-date">30</div>
+                        <div class="cal-date">31</div>
+                    </div>
+                </div>
+
+                <p class="serif-sub" style="font-style: italic; font-size: 0.9rem; margin-top: 8px;">
+                    We will be delighted to celebrate with you!
+                </p>
+                <img src="images/mawar-putih-bawah.png" class="rose-corner-br" style="width: 95px;" alt="">
+            </div>
+        </section>
+
+        <!-- 4. THE COUPLE POLAROID DUET -->
+        <section class="section-block" id="couples" style="padding-top: 10px;">
+            <div style="text-align: center; padding: 0 20px;">
+                <span class="editorial-kicker" style="color: var(--olive-sage);">The Bride &amp; Groom</span>
+                <h2 class="script-heading">Two Souls, One Heart</h2>
+            </div>
+
+            <div class="couple-duet">
+                <div class="polaroid-card tilt-left">
+                    <img src="images/mempelai_pria.png" alt="Rexand Algara">
+                    <div class="polaroid-caption">Rexand Algara</div>
+                    <div class="polaroid-sub">Son of Mr. Venzo &amp; Mrs. Vierza</div>
+                </div>
+                <div class="polaroid-card tilt-right">
+                    <img src="images/mempelai_wanita.png" alt="Rebecca Graceelyn">
+                    <div class="polaroid-caption">Rebecca Graceelyn</div>
+                    <div class="polaroid-sub">Daughter of Mr. Zicco &amp; Mrs. Renata</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. VENUE FULL-BLEED BANNER (SEPERTI REFERENSI 1) -->
+        <section class="venue-banner" id="venue">
+            <div class="venue-banner-bg"></div>
+            <div class="venue-banner-content">
+                <h2 class="script-heading" style="color: #FFFFFF; font-size: 3rem;">The Venue</h2>
+                <p style="font-size: 1.05rem; font-weight: 600; color: var(--gold-light); margin-bottom: 4px;">
+                    Grand Ballroom Hotel Mulia Senayan
+                </p>
+                <p style="font-size: 0.88rem; color: rgba(255,255,255,0.88); max-width: 310px; margin: 0 auto;">
+                    Jl. Asia Afrika, Gelora, Tanah Abang, Central Jakarta 10270
+                </p>
+                <a href="https://maps.app.goo.gl/jCy4SFAwyPjkoLpm7" target="_blank" class="btn-pill-white">
+                    <i class="fas fa-location-dot"></i> Open Map
+                </a>
+            </div>
+        </section>
+
+        <!-- 6. WEDDING DAY PROGRAM TIMELINE (SEPERTI REFERENSI 1 & 2) -->
+        <section class="section-block torn-top-cream torn-bottom-cream" id="program">
+            <div style="text-align: center; padding: 0 20px;">
+                <span class="editorial-kicker" style="color: var(--olive-sage);">Wedding Rundown</span>
+                <h2 class="script-heading">Day Program</h2>
+            </div>
+
+            <div class="program-timeline">
+                <div class="program-row">
+                    <div class="program-time">07:30</div>
+                    <div class="program-dot"></div>
+                    <div class="program-info">
+                        <h4>Holy Matrimony</h4>
+                        <p>Sacred wedding vows &amp; ring exchange ceremony</p>
+                    </div>
+                </div>
+                <div class="program-row">
+                    <div class="program-time">10:30</div>
+                    <div class="program-dot"></div>
+                    <div class="program-info">
+                        <h4>Guest Arrival &amp; Welcome</h4>
+                        <p>Cocktail reception &amp; photo booth session</p>
+                    </div>
+                </div>
+                <div class="program-row">
+                    <div class="program-time">11:30</div>
+                    <div class="program-dot"></div>
+                    <div class="program-info">
+                        <h4>Grand Wedding Luncheon</h4>
+                        <p>Bridal entrance, toast &amp; celebratory dining</p>
+                    </div>
+                </div>
+                <div class="program-row">
+                    <div class="program-time">13:30</div>
+                    <div class="program-dot"></div>
+                    <div class="program-info">
+                        <h4>First Dance &amp; Farewell</h4>
+                        <p>Cake cutting &amp; warm wishes with guests</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. BURGUNDY EDITORIAL DRESS CODE & COLOR SWATCHES (SEPERTI REFERENSI 1, 2, 3) -->
+        <section class="dresscode-dark-section" id="dresscode">
+            <span class="editorial-kicker">Wedding Attire</span>
+            <h2 class="script-heading" style="color: #FFFFFF; font-size: 3rem;">Dress Code</h2>
+            <p style="font-size: 0.92rem; color: rgba(246, 241, 231, 0.85); max-width: 320px; margin: 0 auto;">
+                We kindly encourage our guests to wear formal attire in these harmonious earthy &amp; timeless shades:
+            </p>
+
+            <div class="palette-row">
+                <div class="swatch" style="background: #EFE9DD;" title="Ivory Cream"></div>
+                <div class="swatch" style="background: #C7B293;" title="Warm Champagne"></div>
+                <div class="swatch" style="background: #7A846C;" title="Olive Sage"></div>
+                <div class="swatch" style="background: #4A232C;" title="Deep Burgundy"></div>
+                <div class="swatch" style="background: #1E2420;" title="Midnight Forest"></div>
+            </div>
+
+            <div
+                style="margin-top: 22px; background: rgba(255,255,255,0.08); border-radius: 20px; padding: 14px; border: 1px solid rgba(223,199,152,0.25);">
+                <img src="images/dresscode.png" alt="Attire Inspiration"
+                    style="width: 85%; max-width: 280px; margin: 0 auto; display: block; border-radius: 12px; background: #F6F1E7; padding: 8px;">
+            </div>
+        </section>
+
+        <!-- 8. OUR LOVE STORY & SCRAPBOOK POLAROID GALLERY (SEPERTI REFERENSI 3 & 4) -->
+        <section class="section-block torn-top-cream" id="story">
+            <div style="text-align: center; padding: 0 22px 14px;">
+                <span class="editorial-kicker" style="color: var(--olive-sage);">The Beginning of Forever</span>
+                <h2 class="script-heading">Our Love Story</h2>
+                <p class="serif-sub">
+                    "What started as a quiet conversation over coffee in autumn turned into a lifetime promise. Every
+                    glance, every shared laugh, and every journey led us right here."
+                </p>
+            </div>
+
+            <div class="scrapbook-collage">
+                <div class="scrap-photo" onclick="openLightbox('images/m1.jpeg')">
+                    <img src="images/m1.jpeg" alt="Moment 1">
+                </div>
+                <div class="scrap-photo" onclick="openLightbox('images/m2.jpeg')">
+                    <img src="images/m2.jpeg" alt="Moment 2">
+                </div>
+                <div class="scrap-photo" onclick="openLightbox('images/m3.png')">
+                    <img src="images/m3.png" alt="Moment 3">
+                </div>
+                <div class="scrap-photo" onclick="openLightbox('images/m4.png')">
+                    <img src="images/m4.png" alt="Moment 4">
+                </div>
+                <div class="scrap-photo" onclick="openLightbox('images/m5.png')">
+                    <img src="images/m5.png" alt="Moment 5">
+                </div>
+                <div class="scrap-photo" onclick="openLightbox('images/m6.jpeg')">
+                    <img src="images/m6.jpeg" onerror="this.src='images/m1.jpeg'" alt="Moment 6">
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. DETAILS & WEDDING GIFT (SEPERTI REFERENSI 1 & 4) -->
+        <section class="section-block" id="gift" style="padding-top: 12px;">
+            <div class="scalloped-frame">
+                <h2 class="script-heading">Details &amp; Gift</h2>
+                <p class="serif-sub" style="font-size: 0.92rem;">
+                    Your presence is the greatest gift we could ask for. Should you wish to bless our new chapter with a
+                    monetary gift, you may send it via:
+                </p>
+
+                <div class="gift-box-card">
+                    <div>
+                        <span
+                            style="font-family: var(--font-sans); font-size: 0.65rem; font-weight: 700; letter-spacing: 1.5px; color: var(--olive-sage);">BANK
+                            BCA</span>
+                        <div
+                            style="font-family: var(--font-sans); font-size: 1.05rem; font-weight: 600; color: var(--ink-dark); margin: 2px 0;">
+                            1234 5678 90</div>
+                        <div style="font-size: 0.82rem; color: var(--ink-muted);">a.n. Rexand Algara</div>
+                    </div>
+                    <button type="button" class="btn-dark-pill" style="padding: 8px 14px; font-size: 0.65rem;"
+                        onclick="copyText('1234567890', 'BCA')">
+                        <i class="fas fa-copy"></i> Copy
+                    </button>
+                </div>
+
+                <div class="gift-box-card">
+                    <div>
+                        <span
+                            style="font-family: var(--font-sans); font-size: 0.65rem; font-weight: 700; letter-spacing: 1.5px; color: var(--olive-sage);">BANK
+                            MANDIRI</span>
+                        <div
+                            style="font-family: var(--font-sans); font-size: 1.05rem; font-weight: 600; color: var(--ink-dark); margin: 2px 0;">
+                            0987 6543 21</div>
+                        <div style="font-size: 0.82rem; color: var(--ink-muted);">a.n. Rebecca Graceelyn</div>
+                    </div>
+                    <button type="button" class="btn-dark-pill" style="padding: 8px 14px; font-size: 0.65rem;"
+                        onclick="copyText('0987654321', 'Mandiri')">
+                        <i class="fas fa-copy"></i> Copy
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. GUEST RSVP & WISHES (SEPERTI REFERENSI 1 & 2) -->
+        <section class="section-block" id="rsvp" style="padding-top: 8px;">
+            <div class="scalloped-frame">
+                <span class="editorial-kicker" style="color: var(--olive-sage);">Kindly Respond</span>
+                <h2 class="script-heading">Guest RSVP</h2>
+                <p class="serif-sub" style="font-size: 0.88rem; margin-bottom: 14px;">
+                    Please confirm your attendance &amp; leave your warm wishes for us:
+                </p>
+
+                <form id="editorialRsvpForm" style="text-align: left;">
+                    <input type="text" id="guestFullName" class="form-input" placeholder="Your Full Name *" required>
+                    <select id="guestAttendStatus" class="form-input">
+                        <option value="Will Attend">✓ Joyfully Accepts (Will Attend)</option>
+                        <option value="Sending Blessings">✉ Regretfully Declines (Sending Blessings)</option>
+                    </select>
+                    <input type="number" id="guestCount" class="form-input" min="1" max="5" value="1"
+                        placeholder="Number of Guests">
+                    <textarea id="guestWishText" class="form-input" rows="3"
+                        placeholder="Write your wishes for Rexand &amp; Rebecca... *" required></textarea>
+
+                    <button type="submit" class="btn-dark-pill" style="width: 100%; margin-top: 4px;">
+                        <i class="fas fa-paper-plane"></i> Send Confirmation &amp; Wishes
+                    </button>
+                </form>
+
+                <!-- Guestbook Wishes List -->
+                <div id="wishesContainer" style="margin-top: 20px; max-height: 230px; overflow-y: auto;">
+                    <div class="wish-note">
+                        <div style="display: flex; justify-content: space-between; font-size: 0.88rem;">
+                            <strong>Sarah &amp; Alexander</strong>
+                            <span style="font-family: var(--font-sans); font-size: 0.62rem; color: var(--olive-sage);">✓
+                                Will Attend</span>
+                        </div>
+                        <p style="font-size: 0.85rem; color: var(--ink-muted); margin-top: 4px;">
+                            "Wishing you both a lifetime of unending love, warmth, and laughter. Congratulations, Rexand
+                            &amp; Rebecca!"
+                        </p>
+                    </div>
+                    <div class="wish-note">
+                        <div style="display: flex; justify-content: space-between; font-size: 0.88rem;">
+                            <strong>Elena &amp; Marcus</strong>
+                            <span style="font-family: var(--font-sans); font-size: 0.62rem; color: var(--olive-sage);">✓
+                                Will Attend</span>
+                        </div>
+                        <p style="font-size: 0.85rem; color: var(--ink-muted); margin-top: 4px;">
+                            "May the love you share today grow stronger as you grow old together. Cheers to your
+                            forever!"
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 11. EDITORIAL COUNTDOWN FOOTER (SEPERTI REFERENSI 2 KANAN BAWAH) -->
+        <section class="countdown-editorial">
+            <div class="countdown-editorial-bg"></div>
+            <div style="position: relative; z-index: 3;">
+                <span class="editorial-kicker">Until We Say I Do</span>
+                <div class="countdown-numbers" id="editorialTimer">363 : 12 : 45 : 30</div>
+                <div class="countdown-labels">
+                    <span>Days</span>
+                    <span>Hours</span>
+                    <span>Minutes</span>
+                    <span>Seconds</span>
+                </div>
+                <p style="font-family: var(--font-script); font-size: 2.1rem; color: #FFFFFF; margin-top: 26px;">
+                    We look forward to seeing you!
+                </p>
+                <p
+                    style="font-family: var(--font-sans); font-size: 0.65rem; letter-spacing: 2px; color: rgba(255,255,255,0.65); text-transform: uppercase; margin-top: 6px;">
+                    Rexand &amp; Rebecca • 08 December 2027
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Audio & Floating Navigation Dock -->
+    <audio id="bgMusic" src="audio/a-thousand-years.mp3" loop preload="auto"></audio>
+    <button type="button" id="musicBtn" class="music-vinyl-btn" title="Play / Pause Music">
+        <i id="musicIcon" class="fas fa-music"></i>
+    </button>
+
+    <nav class="floating-dock">
+        <a href="#home" title="Top"><i class="fas fa-home"></i></a>
+        <a href="#couples" title="Couple"><i class="fas fa-heart"></i></a>
+        <a href="#venue" title="Venue"><i class="fas fa-map-marker-alt"></i></a>
+        <a href="#program" title="Program"><i class="fas fa-clock"></i></a>
+        <a href="#story" title="Gallery"><i class="fas fa-images"></i></a>
+        <a href="#rsvp" title="RSVP"><i class="fas fa-envelope-open-text"></i></a>
+    </nav>
+
+    <!-- Lightbox & Toast -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <img id="lightboxImage" src="" alt="Preview">
+    </div>
+    <div class="toast" id="toastBox"></div>
+
+    <script>
+        function showToast(text) {
+            const t = document.getElementById('toastBox');
+            t.textContent = text;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3000);
+        }
+
+        function openEnvelope() {
+            document.getElementById('envelope-screen').classList.add('opened');
+            const audio = document.getElementById('bgMusic');
+            const btn = document.getElementById('musicBtn');
+            const icon = document.getElementById('musicIcon');
+            if (audio) {
+                audio.volume = 0.45;
+                audio.play().then(() => {
+                    btn.classList.add('spin');
+                    icon.className = 'fas fa-pause';
+                }).catch(() => { });
+            }
+        }
+
+        function copyText(num, bank) {
+            navigator.clipboard.writeText(num).then(() => {
+                showToast(`✓ ${bank} account (${num}) copied!`);
+            });
+        }
+
+        function openLightbox(src) {
+            document.getElementById('lightboxImage').src = src;
+            document.getElementById('lightbox').classList.add('open');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('open');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Dynamic Guest Name via ?to=NamaTamu
+            const guest = new URLSearchParams(window.location.search).get('to');
+            if (guest) {
+                document.getElementById('envelopeGuestName').textContent = guest;
+            }
+
+            // Music Toggle
+            const audio = document.getElementById('bgMusic');
+            const btn = document.getElementById('musicBtn');
+            const icon = document.getElementById('musicIcon');
+            btn.addEventListener('click', () => {
+                if (audio.paused) {
+                    audio.play().then(() => {
+                        btn.classList.add('spin');
+                        icon.className = 'fas fa-pause';
+                    });
+                } else {
+                    audio.pause();
+                    btn.classList.remove('spin');
+                    icon.className = 'fas fa-music';
+                }
+            });
+
+            // Live Editorial Countdown (Format: 153 : 08 : 30 : 55 seperti referensi)
+            const weddingDate = new Date("2027-12-08T07:30:00").getTime();
+            const pad = (n) => String(n).padStart(2, '0');
+            setInterval(() => {
+                const diff = weddingDate - new Date().getTime();
+                if (diff > 0) {
+                    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+                    const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                    const s = Math.floor((diff % (1000 * 60)) / 1000);
+                    document.getElementById('editorialTimer').textContent = `${d} : ${pad(h)} : ${pad(m)} : ${pad(s)}`;
+                }
+            }, 1000);
+
+            // RSVP + Wishes with LocalStorage
+            const container = document.getElementById('wishesContainer');
+            const saved = JSON.parse(localStorage.getItem('editorial_wishes') || '[]');
+            saved.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'wish-note';
+                div.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; font-size: 0.88rem;">
+                        <strong>${item.name}</strong>
+                        <span style="font-family: var(--font-sans); font-size: 0.62rem; color: var(--olive-sage);">✓ ${item.status}</span>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--ink-muted); margin-top: 4px;">"${item.wish}"</p>
+                `;
+                container.prepend(div);
+            });
+
+            document.getElementById('editorialRsvpForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                const name = document.getElementById('guestFullName').value.trim();
+                const status = document.getElementById('guestAttendStatus').value;
+                const wish = document.getElementById('guestWishText').value.trim();
+                if (!name || !wish) return;
+
+                saved.push({ name, status, wish });
+                localStorage.setItem('editorial_wishes', JSON.stringify(saved));
+
+                const div = document.createElement('div');
+                div.className = 'wish-note';
+                div.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; font-size: 0.88rem;">
+                        <strong>${name}</strong>
+                        <span style="font-family: var(--font-sans); font-size: 0.62rem; color: var(--olive-sage);">✓ ${status}</span>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--ink-muted); margin-top: 4px;">"${wish}"</p>
+                `;
+                container.prepend(div);
+
+                this.reset();
+                showToast('♥ RSVP & Wishes sent successfully!');
+            });
+        });
+    </script>
+</body>
+
+</html>
